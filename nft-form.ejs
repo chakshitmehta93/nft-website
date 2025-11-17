@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main>
+    <section class="hero small-hero">
+      <div class="hero-text">
+        <h1><%= title %></h1>
+      </div>
+    </section>
+
+    <section class="create-form-section">
+      <form class="contact-form" action="<%= nft._id ? '/nfts/admin/' + nft._id + '/update' : '/nfts/admin' %>" method="POST">
+        <input type="text" name="title" placeholder="NFT Title" value="<%= nft.title || '' %>" required>
+        <input type="text" name="price" placeholder="Price (e.g. 0.25)" value="<%= nft.price || '' %>">
+        <input type="text" name="currency" placeholder="Currency (e.g. ETH, BTC)" value="<%= nft.currency || '' %>">
+        <input type="text" name="image" placeholder="Image filename (e.g. nftphoto1.png)" value="<%= nft.image || '' %>">
+        <input type="text" name="creator" placeholder="Creator (wallet or name)" value="<%= nft.creator || '' %>">
+        <input type="text" name="rarity" placeholder="Rarity (common, rare, legendary)" value="<%= nft.rarity || '' %>">
+        <input type="number" name="likes" placeholder="Likes (optional)" value="<%= nft.likes || 0 %>">
+        <label style="margin-top:0.5rem;">
+          <input type="checkbox" name="isTrending" <%= nft.isTrending ? 'checked' : '' %>> Mark as trending
+        </label>
+        <button type="submit">Save NFT</button>
+      </form>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

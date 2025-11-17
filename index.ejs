@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <script src="/script.js"></script>
+
+  <%- include('partials/header') %>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Discover, Collect & Sell Extraordinary NFTs</h1>
+        <p>The world's first and largest digital marketplace for crypto collectibles and non-fungible tokens (NFTs).</p>
+        <div class="hero-buttons">
+          <a href="/explore" class="btn btn-primary">Explore NFTs</a>
+          <a href="/trending" class="btn btn-secondary">View Trending</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="/nftmarketplace.png" alt="NFT Showcase">
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <h3>50K+</h3>
+        <p>NFTs Listed</p>
+      </div>
+      <div class="stat-card">
+        <h3>12K+</h3>
+        <p>Active Collectors</p>
+      </div>
+      <div class="stat-card">
+        <h3>500+</h3>
+        <p>Verified Creators</p>
+      </div>
+    </section>
+
+    <section class="featured">
+      <h2>Featured NFTs (from MongoDB)</h2>
+      <p>This section is rendered server-side using EJS and data from MongoDB.</p>
+
+      <div class="card-grid">
+        <% if (trending && trending.length) { %>
+          <% trending.forEach(nft => { %>
+            <div class="card">
+              <img src="/<%= nft.image || 'nftphoto1.png' %>" alt="NFT">
+              <div class="card-content">
+                <h3 class="title"><%= nft.title %></h3>
+                <p class="price">
+                  <% if (nft.price && nft.currency) { %>
+                    Price: <%= nft.price %> <%= nft.currency %>
+                  <% } else { %>
+                    Price: Not listed
+                  <% } %>
+                </p>
+              </div>
+            </div>
+          <% }) %>
+        <% } else { %>
+          <p>No NFTs in database yet. Visit <a href="/nfts/admin">admin panel</a> to add some.</p>
+        <% } %>
+      </div>
+    </section>
+
+    <section class="video-section">
+      <h2>NFTopia in Action</h2>
+      <p>Experience how NFTopia revolutionizes the NFT trading experience.</p>
+      <video controls width="100%" style="max-width:600px; border-radius:16px; display:block; margin: 0 auto;">
+        <source src="/nftvideoforwebsite.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script src="/nfts-oop.js"></script>
+</body>
+</html>

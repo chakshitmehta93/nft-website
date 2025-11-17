@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <script src="/script.js"></script>
+
+  <%- include('partials/header') %>
+
+  <main>
+    <section class="hero small-hero">
+      <div class="hero-text">
+        <h1>Explore NFTs</h1>
+        <p>Browse NFTs stored in MongoDB and sample NFTs loaded from JSON using JavaScript & OOP.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Marketplace NFTs (MongoDB + EJS)</h2>
+      <div class="card-grid">
+        <% if (nfts && nfts.length) { %>
+          <% nfts.forEach(nft => { %>
+            <div class="card">
+              <img src="/<%= nft.image || 'nftphoto2.png' %>" alt="NFT">
+              <div class="card-content">
+                <h3 class="title"><%= nft.title %></h3>
+                <p class="price">
+                  <% if (nft.price && nft.currency) { %>
+                    Price: <%= nft.price %> <%= nft.currency %>
+                  <% } else { %>
+                    Price: Not listed
+                  <% } %>
+                </p>
+                <p>Creator: <%= nft.creator || 'Anonymous' %></p>
+              </div>
+            </div>
+          <% }) %>
+        <% } else { %>
+          <p>No NFTs in database. Use the <a href="/nfts/admin">admin panel</a> to add some.</p>
+        <% } %>
+      </div>
+    </section>
+
+    <section>
+      <h2>Explore Collection (JSON + OOP)</h2>
+      <p>This grid is rendered entirely on the client using JSON from <code>script.js</code> and OOP classes in <code>nfts-oop.js</code>.</p>
+      <div id="exploreGrid" class="card-grid"></div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script src="/nfts-oop.js"></script>
+</body>
+</html>

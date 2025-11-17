@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <script src="/script.js"></script>
+  <%- include('partials/header') %>
+
+  <main>
+    <section class="hero small-hero">
+      <div class="hero-text">
+        <h1>NFT History</h1>
+        <p>Learn how NFTs evolved from experimental art to a new digital asset class.</p>
+      </div>
+    </section>
+
+    <section class="timeline">
+      <article class="timeline-item">
+        <h3>2012–2013: Colored Coins</h3>
+        <p>Early experiments on Bitcoin that inspired tokenized digital assets.</p>
+      </article>
+      <article class="timeline-item">
+        <h3>2017: CryptoPunks & CryptoKitties</h3>
+        <p>The first widely known NFT collections on Ethereum.</p>
+      </article>
+      <article class="timeline-item">
+        <h3>2020–2021: NFT Boom</h3>
+        <p>Record sales, mainstream adoption and new marketplaces.</p>
+      </article>
+      <article class="timeline-item">
+        <h3>Today & Beyond</h3>
+        <p>Utility NFTs, gaming assets and real-world tokenization.</p>
+      </article>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

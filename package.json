@@ -1,0 +1,19 @@
+{
+  "name": "nftopia-full",
+  "version": "1.0.0",
+  "description": "NFTopia NFT Marketplace - Full Stack Web Project",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "ejs": "^3.1.9",
+    "express": "^4.19.0",
+    "mongoose": "^8.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

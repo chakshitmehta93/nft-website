@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main>
+    <section class="hero small-hero">
+      <div class="hero-text">
+        <h1>Manage NFTs (MongoDB CRUD)</h1>
+        <p>This page demonstrates full Create, Read, Update, Delete operations using MongoDB.</p>
+      </div>
+    </section>
+
+    <section>
+      <p><a href="/nfts/admin/new" class="btn btn-create">+ New NFT</a></p>
+      <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.9rem;">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Price</th>
+              <th>Currency</th>
+              <th>Creator</th>
+              <th>Rarity</th>
+              <th>Likes</th>
+              <th>Trending</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (nfts && nfts.length) { %>
+              <% nfts.forEach(nft => { %>
+                <tr>
+                  <td><%= nft.title %></td>
+                  <td><%= nft.price || '-' %></td>
+                  <td><%= nft.currency || '-' %></td>
+                  <td><%= nft.creator || '-' %></td>
+                  <td><%= nft.rarity || '-' %></td>
+                  <td><%= nft.likes || 0 %></td>
+                  <td><%= nft.isTrending ? 'Yes' : 'No' %></td>
+                  <td>
+                    <a href="/nfts/admin/<%= nft._id %>/edit">Edit</a>
+                    <form action="/nfts/admin/<%= nft._id %>/delete" method="POST" style="display:inline;">
+                      <button type="submit" onclick="return confirm('Delete this NFT?')" class="btn btn-secondary">Delete</button>
+                    </form>
+                  </td>
+                </tr>
+              <% }) %>
+            <% } else { %>
+              <tr><td colspan="8">No NFTs yet.</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

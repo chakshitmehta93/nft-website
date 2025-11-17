@@ -1,0 +1,14 @@
+<header>
+  <div class="logo">NFTopia</div>
+  <nav>
+    <a href="/" class="<%= (title && title.includes('Home')) ? 'active' : '' %>"><b>Home</b></a>
+    <a href="/explore" class="<%= (title && title.includes('Explore NFTs')) ? 'active' : '' %>">Explore</a>
+    <a href="/trending" class="<%= (title && title.includes('Trending')) ? 'active' : '' %>">Trending</a>
+    <a href="/plans" class="<%= (title && title.includes('Plans')) ? 'active' : '' %>">Explore Plans</a>
+    <a href="/history" class="<%= (title && title.includes('History')) ? 'active' : '' %>">History</a>
+  </nav>
+  <div class="header-buttons">
+    <a href="/create" class="btn btn-create">+ Create NFT</a>
+    <a href="#" class="btn btn-wallet">Connect Wallet</a>
+  </div>
+</header>

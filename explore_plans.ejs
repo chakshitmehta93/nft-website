@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <script src="/script.js"></script>
+  <%- include('partials/header') %>
+
+  <main>
+    <section class="hero small-hero">
+      <div class="hero-text">
+        <h1>Explore Plans</h1>
+        <p>Choose a plan that fits your journey as an NFT creator or collector.</p>
+      </div>
+    </section>
+
+    <section class="plans">
+      <div class="plan-card">
+        <h3>Starter</h3>
+        <p>Perfect for beginners minting their first NFTs.</p>
+        <ul>
+          <li>Up to 5 NFT listings</li>
+          <li>Standard analytics</li>
+          <li>Basic support</li>
+        </ul>
+      </div>
+
+      <div class="plan-card">
+        <h3>Pro Creator</h3>
+        <p>Ideal for active creators and collectors.</p>
+        <ul>
+          <li>Unlimited listings</li>
+          <li>Advanced analytics</li>
+          <li>Priority support</li>
+        </ul>
+      </div>
+
+      <div class="plan-card">
+        <h3>Enterprise</h3>
+        <p>For studios and large NFT drops.</p>
+        <ul>
+          <li>Custom integrations</li>
+          <li>Dedicated manager</li>
+          <li>Launchpad support</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>
